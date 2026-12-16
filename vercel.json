@@ -1,0 +1,9 @@
+{
+ "outputDirectory":"public",
+ "functions":{"api/study.py":{"maxDuration":120}},
+ "headers":[{"source":"/(.*)","headers":[
+ {"key":"X-Content-Type-Options","value":"nosniff"},
+ {"key":"Content-Security-Policy","value":"default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"},
+ {"key":"Referrer-Policy","value":"no-referrer"}
+ ]}]
+}

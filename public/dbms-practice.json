@@ -1,0 +1,516 @@
+{
+  "source": "31cc6183f67e9ca3a67b11c64c633e5f2790beb6fd18062bad29b1b7a484ff5b",
+  "Easy": {
+    "mcq": [
+      {
+        "q": "What is the primary purpose of database normalization?",
+        "choices": [
+          "To organize facts into related tables to reduce redundant edits",
+          "To increase the total number of tables in a database",
+          "To eliminate the need for primary keys",
+          "To ensure all data is stored in a single flat file"
+        ],
+        "why": "Normalization minimizes data redundancy by structuring data logically.",
+        "correct": 0
+      },
+      {
+        "q": "Which anomaly occurs when a new course cannot be recorded because no student has enrolled yet?",
+        "choices": [
+          "Update anomaly",
+          "Deletion anomaly",
+          "Functional dependency anomaly",
+          "Insertion anomaly"
+        ],
+        "why": "An insertion anomaly prevents data entry if required primary key components are missing.",
+        "correct": 3
+      },
+      {
+        "q": "What is a functional dependency X -> Y?",
+        "choices": [
+          "Rows with identical Y values must have identical X values",
+          "Rows with identical X values must have identical Y values",
+          "X is always the primary key and Y is always the foreign key",
+          "X and Y must be the same data type"
+        ],
+        "why": "Functional dependency defines a mapping where the determinant uniquely determines the dependent attribute.",
+        "correct": 1
+      },
+      {
+        "q": "What must be true for a candidate key?",
+        "choices": [
+          "It must consist of exactly one column",
+          "It must be an integer",
+          "It must be the primary key of every table",
+          "It is a superkey with no redundant attributes"
+        ],
+        "why": "A candidate key is a minimal superkey that identifies a row uniquely.",
+        "correct": 3
+      },
+      {
+        "q": "What is the requirement for a table to be in first normal form (1NF)?",
+        "choices": [
+          "Every table must have at least three columns",
+          "All data must be sorted alphabetically",
+          "Each attribute value must be atomic",
+          "Primary keys must be auto-incrementing integers"
+        ],
+        "why": "1NF requires that attributes contain only single, indivisible values.",
+        "correct": 2
+      },
+      {
+        "q": "Which dependency violates 2NF in a 1NF table?",
+        "choices": [
+          "A column determines itself",
+          "A non-prime attribute depends on part of a candidate key",
+          "A whole key determines a grade",
+          "A foreign key references a primary key"
+        ],
+        "correct": 1,
+        "why": "2NF tests every non-prime attribute against proper subsets of every candidate key."
+      },
+      {
+        "q": "What does a lossless decomposition allow you to do?",
+        "choices": [
+          "Delete every key",
+          "Eliminate the need for joins",
+          "Reconstruct the original rows by joining the parts",
+          "Replace all tables with lists"
+        ],
+        "correct": 2,
+        "why": "A lossless join returns the original rows with no spurious combinations."
+      },
+      {
+        "q": "CourseID determines DeptID, which determines DeptName. What kind of indirect relationship is shown?",
+        "choices": [
+          "Repeating group",
+          "Partial key",
+          "Transitive dependency",
+          "Insertion anomaly"
+        ],
+        "correct": 2,
+        "why": "CourseID determines DeptName through the intermediate DeptID."
+      },
+      {
+        "q": "What must hold for each nontrivial dependency X -> A in BCNF?",
+        "choices": [
+          "A is always non-prime",
+          "X is a single column",
+          "A is always a foreign key",
+          "X is a superkey"
+        ],
+        "correct": 3,
+        "why": "BCNF requires the determinant of each nontrivial dependency to identify a row."
+      },
+      {
+        "q": "What does a prime attribute belong to?",
+        "choices": [
+          "Any candidate key",
+          "Only the primary key",
+          "A foreign key",
+          "A unique constraint"
+        ],
+        "why": "Prime attributes are defined as any attributes that are part of any candidate key.",
+        "correct": 0
+      },
+      {
+        "q": "Why is a unique-looking column insufficient to prove a dependency?",
+        "choices": [
+          "Unique columns are not allowed in 3NF",
+          "Data could change, making the unique status temporary",
+          "It would violate 1NF rules",
+          "A unique column does not define a primary key"
+        ],
+        "why": "A dependency must hold for future data, not just current values.",
+        "correct": 1
+      },
+      {
+        "q": "What is the role of CourseID as a foreign key in Enrollment?",
+        "choices": [
+          "Reference a course in Course",
+          "Store the student's name",
+          "Identify a unique enrollment by itself",
+          "Store a list of all grades"
+        ],
+        "correct": 0,
+        "why": "The foreign key links each enrollment to its course."
+      }
+    ],
+    "theory": [
+      {
+        "q": "Explain the concept of an update anomaly and how normalization prevents it. Provide a concrete example using course titles. Describe the tables and linking key before and after the change.",
+        "criteria": [
+          "Identifies repeated course titles across enrollment rows",
+          "Explains that editing only some copies creates conflicting titles",
+          "Gives a concrete course rename example",
+          "Separates course facts into a Course table keyed by CourseID",
+          "Explains that one title update now suffices and enrollments still reference the course"
+        ],
+        "model": "If two enrollments store C10 as Databases, changing only one to Database Systems leaves conflicting titles. Store a single row in Course keyed by CourseID and keep CourseID in Enrollment as a reference. One edit to C10 then updates the title seen by all students."
+      },
+      {
+        "q": "Differentiate between 2NF and 3NF using the concepts of partial and transitive dependencies.",
+        "criteria": [
+          "Defines 2NF as 1NF plus no partial dependencies",
+          "3NF requires each nontrivial dependency to have a superkey determinant or prime right side, or equivalently excludes transitive dependency of non-prime attributes on a key.",
+          "States that partial dependencies involve subsets of candidate keys",
+          "States that transitive dependencies involve non-prime attributes",
+          "Notes that 3NF is more restrictive than 2NF"
+        ],
+        "model": "A prime attribute belongs to at least one candidate key. Other attributes are non-prime. In 2NF, a table must be in 1NF and no non-prime attribute can depend on a proper subset of any candidate key. StudentID determining Name in a table keyed by (StudentID, CourseID) violates 2NF. 3NF is stricter. Each nontrivial dependency must have a superkey on the left or a prime attribute on the right. CourseID determining DeptID and DeptID determining non-prime DeptName violates 3NF if DeptID is not a superkey."
+      },
+      {
+        "q": "Describe the process of identifying candidate keys using attribute closure. Use an example involving StudentID, CourseID, and Grade.",
+        "criteria": [
+          "Explains attribute closure as the set of all reachable attributes",
+          "Starts with the specific determinant pair",
+          "Applies rules to derive dependent attributes",
+          "Verifies that all attributes are included in the closure",
+          "Explains that minimal sets define a candidate key"
+        ],
+        "model": "To find a candidate key, start with a set of attributes and apply all known functional dependencies to derive all possible attributes. For (StudentID, CourseID), you derive StudentName and Title via their respective dependencies, and finally the Grade. Since this set includes all attributes and removing either StudentID or CourseID results in the loss of data, the pair is minimal. Therefore, the pair (StudentID, CourseID) is a candidate key because it uniquely identifies the row and cannot be reduced further."
+      }
+    ]
+  },
+  "Medium": {
+    "mcq": [
+      {
+        "q": "A course is renamed in one enrollment but still has its old title in another. What went wrong?",
+        "choices": [
+          "An insertion anomaly",
+          "A lossless join",
+          "A missing atomic value",
+          "An update anomaly"
+        ],
+        "correct": 3,
+        "why": "The same fact was stored twice and changed inconsistently."
+      },
+      {
+        "q": "Only S and C together determine every column. Adding Name still identifies each row. Which is a candidate key?",
+        "choices": [
+          "S, C and Name",
+          "Name alone",
+          "C alone",
+          "S and C"
+        ],
+        "correct": 3,
+        "why": "Adding Name makes the superkey nonminimal."
+      },
+      {
+        "q": "Each cell contains several course IDs and a parallel list of grades. What change supports 1NF?",
+        "choices": [
+          "Use one row for each enrollment",
+          "Sort both lists",
+          "Rename the columns",
+          "Add an ID to the unchanged row"
+        ],
+        "correct": 0,
+        "why": "Independent enrollment facts need individual values in this design."
+      },
+      {
+        "q": "Enrollment has key (StudentID, CourseID) and StudentID determines the non-prime Name. Which change removes this partial dependency?",
+        "choices": [
+          "Put Name in Student keyed by StudentID",
+          "Put Name in Course",
+          "Remove StudentID",
+          "Make Name a list"
+        ],
+        "correct": 0,
+        "why": "Name is a fact about the student, independent of the course."
+      },
+      {
+        "q": "Which situation leads to a deletion anomaly?",
+        "choices": [
+          "Updating a student name requires searching through every enrollment record",
+          "Storing multiple attributes in one column prevents searching",
+          "Removing an enrollment record also deletes the record of the course existence",
+          "The primary key is composed of too many attributes"
+        ],
+        "why": "A deletion anomaly occurs when the deletion of a record causes the unintended loss of distinct facts that were stored in the same row.",
+        "correct": 2
+      },
+      {
+        "q": "A non-superkey Tutor determines the prime attribute Subject. Which test does this nontrivial rule fail?",
+        "choices": [
+          "3NF only",
+          "BCNF only, among 3NF and BCNF",
+          "Both 3NF and BCNF",
+          "Neither"
+        ],
+        "correct": 1,
+        "why": "3NF allows a prime right side. BCNF requires a superkey on the left."
+      },
+      {
+        "q": "Each course has one title and many students. Where should Title be updated?",
+        "choices": [
+          "Once for each student",
+          "Once for each grade",
+          "In every Enrollment row",
+          "Once in Course"
+        ],
+        "correct": 3,
+        "why": "CourseID determines Title independently of enrollment."
+      },
+      {
+        "q": "Which pair disproves StudentID -> Name?",
+        "choices": [
+          "(S1, Ana) and (S2, Ana)",
+          "(S1, Ana) and (S1, Jo)",
+          "(S1, Ana) and (S2, Jo)",
+          "(S2, Ana) and (S3, Jo)"
+        ],
+        "correct": 1,
+        "why": "Equal IDs with unequal names contradict the rule."
+      },
+      {
+        "q": "Given only A -> B and B -> C on R(A,B,C,D), what is the closure of A?",
+        "choices": [
+          "A, B",
+          "B, C",
+          "A, B, C",
+          "A, B, C, D"
+        ],
+        "correct": 2,
+        "why": "Start with A and apply both rules. Neither gives D."
+      },
+      {
+        "q": "Which scenario best illustrates a transitive dependency?",
+        "choices": [
+          "StudentID determines Name and CourseID determines Title",
+          "CourseID determines DeptID and DeptID determines DeptName",
+          "StudentName and CourseID combined determine the Grade",
+          "A non-key attribute depends on part of a composite key"
+        ],
+        "why": "A transitive dependency occurs when a non-key attribute depends on another non-key attribute through a chain of dependencies.",
+        "correct": 1
+      },
+      {
+        "q": "Students may retake courses once per term. Which key distinguishes attempts without storing Grade in the key?",
+        "choices": [
+          "StudentID, CourseID",
+          "StudentID, Term",
+          "StudentID, CourseID, Term",
+          "CourseID, Term"
+        ],
+        "correct": 2,
+        "why": "Every part is needed to distinguish students, courses and retakes."
+      },
+      {
+        "q": "Why does a single-column primary key not always guarantee 3NF?",
+        "choices": [
+          "It may contain transitive dependencies among non-prime attributes",
+          "It prevents the creation of foreign keys in other tables",
+          "It does not address the atomicity requirement of 1NF",
+          "It allows for duplicate data across multiple records"
+        ],
+        "why": "Even with a single-column key, there can still be dependencies between non-prime attributes, violating 3NF.",
+        "correct": 0
+      }
+    ],
+    "theory": [
+      {
+        "q": "Define the differences between 2NF and 3NF regarding functional dependencies. Provide an example of each. Distinguish prime and non-prime attributes.",
+        "criteria": [
+          "Explain 2NF requires 1NF and no partial dependency",
+          "3NF requires each nontrivial dependency to have a superkey determinant or prime right side, or equivalently excludes transitive dependency of non-prime attributes on a key.",
+          "Example of partial dependency (e.g., student name on part of key)",
+          "Example of transitive dependency (e.g., course determining department name)",
+          "Distinguish clearly between prime and non-prime attributes"
+        ],
+        "model": "A prime attribute belongs to at least one candidate key. Other attributes are non-prime. In 2NF, a table must be in 1NF and no non-prime attribute can depend on a proper subset of any candidate key. StudentID determining Name in a table keyed by (StudentID, CourseID) violates 2NF. 3NF is stricter. Each nontrivial dependency must have a superkey on the left or a prime attribute on the right. CourseID determining DeptID and DeptID determining non-prime DeptName violates 3NF if DeptID is not a superkey."
+      },
+      {
+        "q": "Explain the concept of an insertion anomaly and demonstrate how it is resolved using normalization.",
+        "criteria": [
+          "Define insertion anomaly as inability to add data due to missing related entities",
+          "Provide a specific example involving a new course and no enrollments",
+          "State that normalization separates entities into distinct tables",
+          "Explain that the new entity is added to its specific entity table",
+          "Confirm this process removes the dependency on unrelated data"
+        ],
+        "model": "An insertion anomaly occurs when facts cannot be recorded because a parent record does not yet exist. For example, a new course cannot be inserted into a combined enrollment table until a student registers. Normalization resolves this by creating a Course table; the new course is added there independently of any student enrollment."
+      },
+      {
+        "q": "Describe how to compute an attribute closure and explain its importance in identifying a candidate key.",
+        "criteria": [
+          "Define closure as the set of all attributes reachable from a given set",
+          "State that you start with the chosen attribute set",
+          "Explain iteratively adding attributes based on known dependencies",
+          "Explain a set is a candidate key if its closure equals all table attributes",
+          "Explain that minimality must be verified by removing attributes"
+        ],
+        "model": "An attribute closure starts with a set of attributes and recursively adds all attributes determined by them based on known dependencies. It is important because if the closure contains all attributes in a relation, the set is a superkey. If no subset of that set can also derive all attributes, then the set is a candidate key."
+      }
+    ]
+  },
+  "Hard": {
+    "mcq": [
+      {
+        "q": "R(A,B,C,D) has only AB -> C and C -> D. Which is the highest normal form among these if all values are atomic?",
+        "choices": [
+          "1NF only",
+          "3NF but not BCNF",
+          "BCNF",
+          "2NF"
+        ],
+        "correct": 3,
+        "why": "AB is the only key. Neither part alone determines a non-prime attribute, but C -> D violates 3NF."
+      },
+      {
+        "q": "Given only A -> B, B -> A and AC -> D on R(A,B,C,D), which are all the candidate keys?",
+        "choices": [
+          "A and B",
+          "AC only",
+          "AC and BC",
+          "ABC only"
+        ],
+        "correct": 2,
+        "why": "C cannot be derived. Either A or B supplies the other, then AC gives D."
+      },
+      {
+        "q": "R(A,B,C) has only AB -> C and C -> B. Which statement is correct?",
+        "choices": [
+          "3NF holds but BCNF fails",
+          "BCNF holds",
+          "2NF fails",
+          "C is a candidate key"
+        ],
+        "correct": 0,
+        "why": "AB and AC are keys. B is prime, but C does not determine A."
+      },
+      {
+        "q": "For R(A,B,C,D) with only A -> B and BC -> D, which minimal addition to A makes a candidate key?",
+        "choices": [
+          "B",
+          "C",
+          "D",
+          "B and C"
+        ],
+        "correct": 1,
+        "why": "AC derives B and then D. B is redundant in ABC."
+      },
+      {
+        "q": "A loan key is (Member, Copy, Date). Member determines Name and Copy determines Title. How many non-prime attributes depend on a proper subset if Due depends only on the full key and these are all columns?",
+        "choices": [
+          "One",
+          "Two",
+          "Three",
+          "Zero"
+        ],
+        "correct": 1,
+        "why": "Name and Title are partial dependencies. Due needs the whole key."
+      },
+      {
+        "q": "The only rows are (A1,B1,C1) and (A2,B1,C2). Project onto AB and BC and join on B. How many false rows appear?",
+        "choices": [
+          "Zero",
+          "One",
+          "Two",
+          "Four"
+        ],
+        "correct": 2,
+        "why": "Both A values join to both C values. Four rows result, of which two were original."
+      },
+      {
+        "q": "R(A,B,C) has A -> B and B -> C only. Which lossless split both preserves the stated dependencies and puts each table in BCNF?",
+        "choices": [
+          "AB and BC",
+          "AB and AC",
+          "AC and BC",
+          "A and BC"
+        ],
+        "correct": 0,
+        "why": "B identifies a BC row. Both original rules can be checked in their own tables, with a key on the left."
+      },
+      {
+        "q": "CourseID determines DeptID and DeptID determines DeptName. Several courses share a department. Which design allows renaming a department once and still retrieving every course's department?",
+        "choices": [
+          "Course(CourseID) and Department(DeptID, DeptName)",
+          "Course(CourseID, DeptName) and Department(DeptID, DeptName)",
+          "Course(CourseID, DeptID) and Department(DeptID, DeptName)",
+          "Course(CourseID, DeptID, DeptName) only"
+        ],
+        "correct": 2,
+        "why": "The shared DeptID retains the link, and DeptName lives in one department row."
+      },
+      {
+        "q": "The only candidate keys are AB and AC in R(A,B,C,D). A determines D. What follows for atomic data?",
+        "choices": [
+          "2NF holds because A is prime",
+          "D must be prime",
+          "A is a superkey",
+          "2NF fails because D is non-prime"
+        ],
+        "correct": 3,
+        "why": "D belongs to neither key and depends on a proper subset of both."
+      },
+      {
+        "q": "A relation has only A -> B, B -> C and C -> A. Which is true on R(A,B,C)?",
+        "choices": [
+          "Every single attribute is a key and BCNF holds",
+          "Only A is a key",
+          "AB is minimal",
+          "All three dependencies violate BCNF"
+        ],
+        "correct": 0,
+        "why": "Following the cycle from any single attribute reaches all three attributes."
+      },
+      {
+        "q": "A Course row can have no enrollments. You join Course and Enrollment using an inner join on CourseID. What happens to a course with no students?",
+        "choices": [
+          "Its Course row is deleted",
+          "It remains stored but is absent from the join result",
+          "It gains a null enrollment automatically",
+          "A new grade is generated"
+        ],
+        "correct": 1,
+        "why": "An inner join needs a match. Keeping courses separate preserves their independent existence."
+      },
+      {
+        "q": "A surrogate EnrollmentID is added. The pair (StudentID, CourseID) remains a candidate key. CourseID alone determines non-prime Title. What is the result?",
+        "choices": [
+          "The surrogate key guarantees BCNF",
+          "Title becomes prime",
+          "All dependencies now require EnrollmentID",
+          "The partial dependency still violates 2NF"
+        ],
+        "correct": 3,
+        "why": "2NF tests every candidate key, including the original pair."
+      }
+    ],
+    "theory": [
+      {
+        "q": "Explain why a relation with candidate keys (A, B) and (A, C) might violate BCNF even if it is in 3NF, assuming C -> B exists.",
+        "criteria": [
+          "State that C is not a superkey.",
+          "Identify C -> B as a dependency where the determinant is not a superkey.",
+          "Confirm that B is a prime attribute because it is part of (A, B).",
+          "Explain that 3NF allows dependencies if the right-hand side is prime.",
+          "Explain that BCNF strictly requires the determinant to be a superkey."
+        ],
+        "model": "In this relation, the dependency C -> B violates BCNF because C is not a superkey. It satisfies 3NF because B is a prime attribute (part of candidate key AB). BCNF is stricter than 3NF and requires the determinant of every non-trivial dependency to be a superkey; since C is not a superkey, the BCNF condition is violated."
+      },
+      {
+        "q": "Describe the process of identifying candidate keys using attribute closure and explain why a candidate key must be minimal.",
+        "criteria": [
+          "Define attribute closure as the set of all attributes functionally determined by a starting set.",
+          "Explain that adding attributes step-by-step using known dependencies yields the closure.",
+          "State that a superkey is any set that determines all attributes.",
+          "Define minimality as the requirement that no subset of the key can determine all attributes.",
+          "State that removing any attribute from a candidate key must result in a set that no longer determines all attributes."
+        ],
+        "model": "To find candidate keys, compute the closure of attribute sets by iteratively applying functional dependencies until the closure includes all attributes in the relation. A candidate key must be minimal, meaning no proper subset of the key can determine all attributes. If a smaller subset could determine all attributes, the original set would contain redundant information, failing the definition of a candidate key."
+      },
+      {
+        "q": "Analyze the impact of decomposition on database integrity when moving from 2NF to 3NF regarding transitive dependencies.",
+        "criteria": [
+          "Define a transitive dependency as A -> B -> C.",
+          "Explain that 3NF decomposition removes the dependency by isolating the B -> C relationship.",
+          "State that placing B and C in a new table preserves the mapping.",
+          "Mention that B remains as a foreign key in the original table to maintain relationships.",
+          "State that this prevents update anomalies where changes to C would otherwise require multiple row edits."
+        ],
+        "model": "Transitive dependencies (A -> B -> C) occur when a non-prime attribute C depends on a non-prime attribute B. 3NF decomposition extracts the B -> C relationship into a separate table, using B as the primary key. The original table keeps B as a foreign key. This improves integrity because C is now stored only once, preventing update anomalies where C would otherwise have to be updated across every row matching A."
+      }
+    ]
+  }
+}
